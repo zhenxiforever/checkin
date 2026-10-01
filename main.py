@@ -91,7 +91,8 @@ def request_glados(cookie):
         print("Exception", e)
         if 'status' not in res:
             res['status'] = 'HTTP ERROR'
-        res['message'] = f"签到状态异常：{e}"
+        if 'message' not in res:
+            res['message'] = f"签到状态异常：{e}"
     if 'leftDays' not in res:
         res['leftDays'] = '--'
         res['email'] = '--'
